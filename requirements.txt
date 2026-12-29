@@ -1,0 +1,6 @@
+playwright==1.49.0
+pytest==8.3.4
+pytest-playwright==0.6.2
+pytest-xdist==3.6.1       # Hỗ trợ cờ "-n auto" để chạy nhiều test cùng lúc
+pytest-html==4.1.1        # Hỗ trợ xuất file báo cáo report.html đẹp mắt
+openpyxl==3.1.5
