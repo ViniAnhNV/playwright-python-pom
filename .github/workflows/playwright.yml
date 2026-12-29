@@ -28,7 +28,7 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps chromium
 
-        - name: 4. Chạy bộ test Pytest & xuất PDF
+      - name: 4. Chạy bộ test Pytest & xuất PDF
         env:
           BASE_URL: https://saucedemo.com
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
