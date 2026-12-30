@@ -1,0 +1,6 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","359","test_add_single_item_to_cart[chromium]","tests","2026-12-30","passed","2026-12-30","","test_inventory","",""
+"","457","test_add_multiple_items_to_cart[chromium]","tests","2026-12-30","passed","2026-12-30","","test_inventory","",""
+"","399","test_view_inventory_title[chromium]","tests","2026-12-30","passed","2026-12-30","","test_inventory","",""
+"Ví dụ 1: Chặn toàn bộ ảnh tải về để tăng tốc độ test hoặc test giao diện khi mất ảnh.","241","test_mock_block_all_images[chromium]","tests","2026-12-30","passed","2026-12-30","","test_mocking","",""
+"Ví dụ 2: Giả lập API trả về dữ liệu tùy chỉnh (Mock JSON).","237","test_mock_api_error_response[chromium]","tests","2026-12-30","passed","2026-12-30","","test_mocking","",""
