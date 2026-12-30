@@ -6,3 +6,5 @@ report.html
 report.pdf
 report.xlsx
 test-results/
+allure-results/
+allure-report/
