@@ -1,10 +1,8 @@
 import os
+import allure
 import pytest
 from playwright.sync_api import Browser
 from pages.login_page import LoginPage
-import base64
-from pytest_html import extras
-import openpyxl
 
 AUTH_FILE = "auth.json"
 
@@ -37,36 +35,33 @@ def browser_context_args(browser_context_args, setup_auth_state):
         "storage_state": setup_auth_state,
     }
 
-# Danh sách lưu kết quả tạm thời của phiên chạy
-test_results_data = []
-
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
+    """Tự động chụp ảnh và đính kèm video vào Allure Report khi test Fail."""
     outcome = yield
     report = outcome.get_result()
-    
-    # Chỉ ghi nhận kết quả ở giai đoạn thực thi chính ("call")
-    if report.when == "call":
-        status = "PASSED" if report.passed else "FAILED"
-        error_msg = str(report.longreprtext) if report.failed else ""
-        test_results_data.append([
-            item.name,                  # Tên test case
-            status,                     # Trạng thái
-            round(report.duration, 2),  # Thời gian chạy (giây)
-            error_msg[:500]             # Tóm tắt lỗi (nếu có)
-        ])
 
-def pytest_sessionfinish(session, exitstatus):
-    """Tự động xuất file report.xlsx khi toàn bộ test chạy xong."""
-    wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = "Test Execution Report"
+    # Chỉ xử lý ở giai đoạn thực thi chính ("call") và khi test bị lỗi ("failed")
+    if report.when == "call" and report.failed:
+        page = item.funcargs.get("page")
+        if page:
+            # 1. Chụp ảnh màn hình ngay tại khoảnh khắc lỗi và đính kèm vào Allure
+            screenshot_bytes = page.screenshot()
+            allure.attach(
+                screenshot_bytes,
+                name="Screenshot on Failure",
+                attachment_type=allure.attachment_type.PNG
+            )
 
-    # Tạo dòng tiêu đề
-    ws.append(["Test Case Name", "Status", "Duration (s)", "Error Details"])
-
-    # Đổ dữ liệu từng test case vào các dòng tiếp theo
-    for row in test_results_data:
-        ws.append(row)
-
-    wb.save("report.xlsx")
+            # 2. Lấy đường dẫn file video (nếu có bật --video retain-on-failure) và đính kèm
+            if page.video:
+                video_path = page.video.path()
+                # Đóng page trước để Playwright ghi hoàn tất dữ liệu ra file video .webm
+                page.close()
+                if os.path.exists(video_path):
+                    with open(video_path, "rb") as video_file:
+                        allure.attach(
+                            video_file.read(),
+                            name="Video Recording",
+                            attachment_type=allure.attachment_type.WEBM
+                        )
