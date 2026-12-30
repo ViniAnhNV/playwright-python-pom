@@ -1,1 +1,1 @@
-{"total":5,"items":[{"uid":"210a81d592f38a3b6a29d36f06cba8a0","name":"Quản lý Giỏ hàng","statistic":{"failed":0,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":1}}]}
+{"total":6,"items":[{"uid":"a219e422e9c5f77165f6cc685d5d4411","name":"Demo Lỗi Báo Cáo","statistic":{"failed":3,"broken":1,"skipped":0,"passed":0,"unknown":0,"total":4}},{"uid":"210a81d592f38a3b6a29d36f06cba8a0","name":"Quản lý Giỏ hàng","statistic":{"failed":0,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":1}}]}

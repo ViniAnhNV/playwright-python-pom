@@ -1,3 +1,7 @@
 "BROKEN","EPIC","FAILED","FEATURE","PASSED","SKIPPED","STORY","UNKNOWN"
 "0","","0","","4","0","","0"
+"1","","1","Demo Lỗi Báo Cáo","0","0","4. Lỗi Dữ Liệu (Data)","0"
+"0","","2","Demo Lỗi Báo Cáo","0","0","2. Lỗi Logic Nghiệp Vụ","0"
+"2","","0","Demo Lỗi Báo Cáo","0","0","1. Lỗi Thao Tác (UI)","0"
+"1","","1","Demo Lỗi Báo Cáo","0","0","3. Lỗi API & Mạng","0"
 "0","","0","Quản lý Giỏ hàng","1","0","Thêm 1 sản phẩm vào giỏ","0"
