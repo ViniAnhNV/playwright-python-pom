@@ -25,13 +25,11 @@ jobs:
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium
-          curl -o allure-2.32.0.tgz -Ls https://github.com
-          sudo tar -zxf allure-2.32.0.tgz -C /opt/
-          sudo ln -s /opt/allure-2.32.0/bin/allure /usr/bin/allure
+          npm install -g allure-commandline
 
       - name: 4. Chạy test & xuất dữ liệu thô Allure
         env:
-          BASE_URL: https://saucedemo.com
+          BASE_URL: https://www.saucedemo.com
           TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
         run: |
           pytest --alluredir=allure-results
@@ -48,4 +46,3 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: allure-report
-          
